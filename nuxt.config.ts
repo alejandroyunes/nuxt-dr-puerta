@@ -18,8 +18,7 @@ export default defineNuxtConfig({
   '@pinia/nuxt',
   '@nuxtjs/seo',
   '@nuxt/image',
-  '@nuxtjs/i18n',
-  '@zadigetvoltaire/nuxt-gtm'
+  '@nuxtjs/i18n'
 ],
 formkit: {
   autoImport: true,
@@ -49,13 +48,12 @@ image: {
   },
 },
 i18n: {
-  //lazy: true, // true might be not fully supported
+  lazy: true,
   // baseUrl: process.env.BASE_URL || "https://something",
   langDir: "locales/",
   defaultLocale: "es",
   detectBrowserLanguage: false,
   strategy: "prefix_except_default",
-  lazy: false,
   baseUrl: "https://drpuerta.com",
   locales: [
     {
@@ -70,17 +68,15 @@ i18n: {
     }
   ],
 },
-gtm: {
-  id: 'GTM-WB3N45XT',
-  defer: false,
-  compatibility: false,
-  enabled: false,
-  debug: false,
-  loadScript: true,
-  enableRouterSync: true,
-  ignoredViews: ['homepage'],
-  trackOnNextTick: false,
-  devtools: false,
+runtimeConfig: {
+  public: {
+    gtm: {
+      id: 'GTM-WB3N45XT',
+      enableRouterSync: true,
+      ignoredViews: ['homepage'],
+      trackOnNextTick: false,
+    },
+  },
 },
   compatibilityDate: "2024-07-11",
 })

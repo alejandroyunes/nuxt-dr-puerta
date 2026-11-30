@@ -1,17 +1,27 @@
 export default defineNuxtPlugin((nuxtApp) => {
   const router = useRouter()
+  const options = useRuntimeConfig().public.gtm
 
   nuxtApp.hook('app:mounted', () => {
-    const loadGtm = () => {
+    const loadGtm = async () => {
+      const { createGtm, useGtm } = await import('@gtm-support/vue-gtm')
+
+      nuxtApp.vueApp.use(createGtm({
+        id: options.id,
+        enabled: true,
+        loadScript: true,
+        vueRouter: options.enableRouterSync ? router : undefined,
+        ignoredViews: options.ignoredViews,
+        trackOnNextTick: options.trackOnNextTick,
+      }))
+
+      const route = router.currentRoute.value
       const gtm = useGtm()
 
       if (!gtm) {
         throw new Error('Google Tag Manager plugin was not initialized')
       }
 
-      gtm.enable()
-
-      const route = router.currentRoute.value
       gtm.trackView(String(route.name ?? route.path), route.fullPath)
     }
 
