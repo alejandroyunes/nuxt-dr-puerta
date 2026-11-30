@@ -32,10 +32,6 @@ const closeModal = () => {
           />
           <NuxtLinkLocale to="/galeria" class="gallery-link">{{ $t('viewGallery') }}</NuxtLinkLocale>
         </div>
-        <div class="trust-row" aria-label="Experience summary">
-          <div><strong>23+</strong><span>{{ $t('heroExperience') }}</span></div>
-          <div><strong>5000+</strong><span>{{ $t('heroSurgeries') }}</span></div>
-        </div>
       </div>
     </div>
 
