@@ -31,7 +31,7 @@
       right: 24px;
       font-size: 2rem;
       color: var(--background);
-      background-color: var(--background-opposite-base);
+      background-color: var(--primary);
       border-radius: 50%;
       width: 40px;
       height: 40px;
@@ -46,7 +46,7 @@
         fill: var(--background);
       }
     }
-  
+
     .contact-modal-form {
       margin-top: 40px;
       width: 100%;
@@ -73,9 +73,9 @@
 
       .form-group-input {
         position: relative;
-        margin: 20px 0 24px;
+        margin: 30px 0 24px;
         width: 100%;
-        
+
         label {
           position: absolute;
           top: -11px;
@@ -85,7 +85,7 @@
           font-size: .9rem;
           color: var(--background-opposite);
         }
-    
+
         .formkit-outer {
           height: 52px;
 
@@ -126,7 +126,7 @@
           }
 
           .formkit-messages {
-            text-align: left;
+            text-align: right;
             list-style-type: none;
             color: var(--danger);
             padding: 4px 0 0 0;
@@ -442,8 +442,8 @@
         transition: color .2s, background-color .2s, border-color .2s;
 
         &:hover {
-          color: var(--primary);
-          background-color: var(--primary-pale);
+          color: var(--white);
+          background-color: var(--primary);
         }
 
         &:focus-visible {
@@ -509,8 +509,8 @@
       .submit-btn {
         margin-top: 32px;
       }
-    } 
-  
+    }
+
     @media screen and (max-width: 758px) {
       padding: 20px 20px 32px;
 
