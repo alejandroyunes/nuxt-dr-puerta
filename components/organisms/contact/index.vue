@@ -10,7 +10,12 @@
 <template>
   <div class="contact-page">
 
-    <div class="contact-page-info">
+    <div class="contact-page-form">
+      <h2 class="contact-form-title">{{ $t('contactWriteUs') }}</h2>
+      <ContactForm />
+    </div>
+
+        <div class="contact-page-info">
 
       <div class="contact-page-content">
         <div class="column">
@@ -46,11 +51,6 @@
         <p>{{ $t('contactHowToDescription') }}</p>
       </div>
 
-    </div>
-
-    <div class="contact-page-form">
-      <h2 class="contact-form-title">{{ $t('contactWriteUs') }}</h2>
-      <ContactForm />
     </div>
 
   </div>

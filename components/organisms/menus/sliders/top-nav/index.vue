@@ -68,7 +68,7 @@ const socialLinks = [
 
       <NuxtLinkLocale @click="toggle" to="/" class="top-nav-logo" :aria-label="$t('home') + ' - Dr. Jorge Puerta'">
         <span class="brand-mark-image" aria-hidden="true">
-          <img src="/drpuerta-logo.webp" alt="" width="250" height="90">
+          <img src="/drpuerta-logo.webp" alt="" width="63" height="90">
         </span>
         <span class="brand-copy">
           <strong>Dr. Jorge Puerta</strong>
