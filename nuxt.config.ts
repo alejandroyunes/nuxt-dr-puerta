@@ -49,6 +49,11 @@ image: {
 },
 i18n: {
   lazy: true,
+  bundle: {
+    compositionOnly: true,
+    fullInstall: false,
+    dropMessageCompiler: true,
+  },
   // baseUrl: process.env.BASE_URL || "https://something",
   langDir: "locales/",
   defaultLocale: "es",
