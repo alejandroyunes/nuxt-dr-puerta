@@ -167,6 +167,13 @@
   "contactName": "Name",
   "contactEmail": "Email",
   "contactPhone": "Phone",
+  "contactPreferredTime": "Which time works best for you?",
+  "contactPreferredHours": "Available from 8 a.m. to 5 p.m.",
+  "contactPreferredDate": "Date",
+  "contactChooseDate": "Select date",
+  "contactCalendarTitle": "Select a date",
+  "contactPreviousMonth": "Previous month",
+  "contactNextMonth": "Next month",
   "contactMessage": "Write your message",
   "contactWriteUs": "Reach Out to Us",
   "contactMessageLabel": "Message"

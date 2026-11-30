@@ -169,6 +169,13 @@
   "contactName": "Nombre",
   "contactEmail": "Email",
   "contactPhone": "Teléfono",
+  "contactPreferredTime": "¿Qué horario te conviene más?",
+  "contactPreferredHours": "Disponibilidad de 8 a. m. a 5 p. m.",
+  "contactPreferredDate": "Fecha",
+  "contactChooseDate": "Seleccionar fecha",
+  "contactCalendarTitle": "Selecciona la fecha",
+  "contactPreviousMonth": "Mes anterior",
+  "contactNextMonth": "Mes siguiente",
   "contactMessage": "Escribe tu mensaje",
   "contactWriteUs": "Escríbenos",
   "contactMessageLabel": "Mensaje"
