@@ -167,8 +167,8 @@
         .form-group-time-availability {
           display: block;
           margin: 8px 0 12px;
-          color: var(--heading-base);
-          font-size: .85rem;
+          color: var(--heading-soft);
+          font-size: .89rem;
         }
 
         .contact-time-options {
@@ -218,7 +218,7 @@
               border-radius: 5px;
               color: var(--heading);
               cursor: pointer;
-              font-size: .8rem;
+              font-size: .9rem;
               text-align: center;
               white-space: nowrap;
               transition: background-color .2s, color .2s, border-color .2s, transform .2s;
@@ -263,7 +263,7 @@
           background-color: transparent;
           cursor: pointer;
           font-family: inherit;
-          font-size: .8rem;
+          font-size: 1rem;
           text-align: left;
           transition: border-color .2s, background-color .2s, box-shadow .2s;
 
@@ -468,8 +468,8 @@
         padding: 8px 18px;
         border: 1px solid var(--primary);
         border-radius: 24px;
-        color: var(--primary);
-        background-color: transparent;
+        color: var(--heading);
+        background-color: var(--background-soft);
         cursor: pointer;
         font: inherit;
         transition: color .2s, background-color .2s;
