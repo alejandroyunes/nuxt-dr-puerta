@@ -4,7 +4,7 @@
 
   .contact-form {
     margin: 0 auto;
-    padding: 0 24px 30px;
+    padding: 0 24px;
     border-radius: 14px;
     background: var(--background);
 
@@ -212,7 +212,10 @@
 
   #contact-page > .turnstile-widget,
   #contact-modal-form > .turnstile-widget {
+    display: flex;
     order: 2;
+    justify-content: center;
+    margin-top: 8px;
   }
 }
 
