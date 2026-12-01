@@ -6,12 +6,13 @@ type ButtonProps = {
   externalLink?: string
   onClick?: () => void
   disabled?: boolean
+  type?: 'button' | 'submit'
 }
 
 const router = useRouter()
 const localePath = useLocalePath()
 
-const { text, link, externalLink, onClick, disabled } = defineProps<ButtonProps>()
+const { text, link, externalLink, onClick, disabled, type = 'button' } = defineProps<ButtonProps>()
 
 const handleClick = () => {
   if (link && !disabled) {
@@ -29,7 +30,12 @@ const handleClick = () => {
 </script>
 
 <template>
-  <button class="fill-button" :class="{ 'btn-disabled': disabled }" type="button" @click="handleClick">
+  <button
+    class="fill-button"
+    :class="{ 'btn-disabled': disabled }"
+    :type="type"
+    :disabled="disabled"
+    @click="handleClick">
     <span>{{ text }}</span>
   </button>
 </template>

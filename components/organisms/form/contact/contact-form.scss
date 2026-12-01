@@ -190,7 +190,31 @@
   }
 }
 
-@media (max-width: 768px) {}
+@media (max-width: 768px) {
+  .turnstile-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (min-width: 769px) {
+  #contact-page,
+  #contact-modal-form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #contact-page > .fill-button,
+  #contact-modal-form > .fill-button {
+    order: 1;
+  }
+
+  #contact-page > .turnstile-widget,
+  #contact-modal-form > .turnstile-widget {
+    order: 2;
+  }
+}
 
 @media screen and (max-width: 758px) {
 

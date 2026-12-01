@@ -36,6 +36,7 @@
   "contactModalResponseErrorInfo": "Please try again later",
   "contactModalRequestErrorTitle": "Communication Error",
   "contactModalRequestErrorInfo": "Sorry, we're experiencing difficulties communicating with the server. Please ensure you have a stable internet connection and try again. If the problem persists, please contact support for assistance.",
+  "turnstileUnavailable": "The security check could not be loaded. Refresh the page and try again.",
 
   "siteLocale": "en_US",
   "homeMetaTitle": "Dr. Jorge Puerta",

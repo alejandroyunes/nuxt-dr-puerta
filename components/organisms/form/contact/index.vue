@@ -5,10 +5,14 @@ import { reset } from '@formkit/core'
 import Loading from '~/components/atoms/loading/loading-icon/index.vue'
 import { formPost } from '~/utils/apis/FormPostMethod'
 import Button from '~/components/atoms/buttons/fill/index.vue'
+import TurnstileWidget from '~/components/atoms/turnstile/index.vue'
 
 const name = ref('')
 const email = ref('')
 const message = ref('')
+const turnstileToken = ref('')
+const { public: publicConfig } = useRuntimeConfig()
+const turnstileSiteKey = publicConfig.turnstileSiteKey
 
 const isResponseError = ref(true)
 const isRequestError = ref(false)
@@ -34,7 +38,7 @@ const submitHandler = async (createForm: Props) => {
     isResponseError.value = false
 
     const { contact } = createForm
-    await formPost(contact)
+    await formPost({ ...contact, turnstileToken: turnstileToken.value })
 
     isLoading.value = false
     isSuccess.value = true
@@ -102,7 +106,8 @@ const submitHandler = async (createForm: Props) => {
               validation="required" />
           </div>
 
-          <Button :disabled="!state.valid" :text="$t('send')" type="submit" /> 
+          <TurnstileWidget v-model="turnstileToken" :site-key="turnstileSiteKey" />
+          <Button :disabled="!state.valid || !turnstileToken" :text="$t('send')" type="submit" />
 
         </FormKit>
 

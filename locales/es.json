@@ -36,6 +36,7 @@
   "contactModalResponseErrorInfo": "Por favor intenta nuevamente más tarde",
   "contactModalRequestErrorTitle": "Error de comunicación",
   "contactModalRequestErrorInfo": "Lo sentimos, estamos experimentando dificultades para comunicarnos con el servidor. Por favor, asegúrate de tener una conexión de internet estable y vuelve a intentarlo. Si el problema persiste, por favor contacta al soporte para obtener asistencia.",
+  "turnstileUnavailable": "No se pudo cargar la verificación de seguridad. Recarga la página e inténtalo de nuevo.",
 
   "siteLocale": "es_CO",
   "homeMetaTitle": "Dr. Jorge Puerta",

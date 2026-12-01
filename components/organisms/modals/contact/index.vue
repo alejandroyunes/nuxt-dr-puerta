@@ -8,15 +8,19 @@ import CrossSvg from '~/components/icons/CrossSvg.vue'
 import Button from '~/components/atoms/buttons/fill/index.vue'
 import { formPost } from '~/utils/apis/FormPostMethod'
 import type { FormModel } from '~/utils/models/FormModel'
+import TurnstileWidget from '~/components/atoms/turnstile/index.vue'
 
 const name = ref()
-const phone = ref()
+const phone = ref('')
 const message = ref()
 const preferredDate = ref('')
 const isDatePickerOpen = ref(false)
 const datePickerTrigger = ref<HTMLButtonElement | null>(null)
 const datePickerDialog = ref<HTMLElement | null>(null)
 const { locale } = useI18n()
+const turnstileToken = ref('')
+const { public: publicConfig } = useRuntimeConfig()
+const turnstileSiteKey = publicConfig.turnstileSiteKey
 
 type CalendarDay = {
   day: number
@@ -150,7 +154,7 @@ const submitHandler = async ({ contact }: ContactModalFormData) => {
       preferredDate: contact.preferredDate
     }
 
-    await formPost(contactPayload)
+    await formPost({ ...contactPayload, turnstileToken: turnstileToken.value })
 
     isLoading.value = false
     isSuccess.value = true
@@ -200,7 +204,7 @@ const submitHandler = async ({ contact }: ContactModalFormData) => {
               <label for="tel">{{ $t('contactPhone') }}</label>
               <FormKit maxLength="10" minLength="10" inputmode="numeric" name="phone"
                 oninput="this.value = this.value.replace(/\D/g, '')"
-                :validation="[['matches', /^.{10,10}$/], ['required']]" v-model.number="phone" type="text"
+                :validation="[['matches', /^.{10,10}$/], ['required']]" v-model="phone" type="text"
                 placeholder="301 456 7890" />
             </div>
 
@@ -245,7 +249,8 @@ const submitHandler = async ({ contact }: ContactModalFormData) => {
               <span class="form-group-time-availability">{{ $t('contactPreferredHours') }}</span>
             </div>
 
-            <Button :disabled="!state.valid" type="submit" :text="$t('send')" />
+            <TurnstileWidget v-model="turnstileToken" :site-key="turnstileSiteKey" />
+            <Button :disabled="!state.valid || !turnstileToken" type="submit" :text="$t('send')" />
           </FormKit>
 
         </FormKit>

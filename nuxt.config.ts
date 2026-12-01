@@ -74,7 +74,9 @@ i18n: {
   ],
 },
 runtimeConfig: {
+  convexUrl: process.env.NUXT_CONVEX_URL || process.env.CONVEX_URL || '',
   public: {
+    turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || '',
     gtm: {
       id: 'GTM-WB3N45XT',
       enableRouterSync: true,

@@ -6,3 +6,7 @@ export interface FormModel {
   email?: string
   message?: string 
 }
+
+export interface ContactSubmission extends FormModel {
+  turnstileToken: string
+}
